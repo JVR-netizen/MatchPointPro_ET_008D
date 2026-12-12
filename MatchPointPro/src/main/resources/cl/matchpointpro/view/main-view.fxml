@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.matchpointpro.controller.MainController"
+      styleClass="ventana" prefWidth="1280" prefHeight="780">
+
+    <!-- Encabezado -->
+    <HBox styleClass="encabezado" spacing="14" alignment="CENTER_LEFT">
+        <Circle radius="17" styleClass="pelota"/>
+        <VBox spacing="1">
+            <HBox spacing="6">
+                <Label text="MatchPoint" styleClass="titulo"/>
+                <Label text="Pro" styleClass="titulo-acento"/>
+            </HBox>
+            <Label text="Taller de encordado y equipamiento de tenis — Registro de equipamiento"
+                   styleClass="subtitulo"/>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="12" styleClass="vista" VBox.vgrow="ALWAYS">
+        <padding>
+            <Insets top="16" right="16" bottom="12" left="16"/>
+        </padding>
+
+        <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+            <!-- Formulario -->
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="370" minWidth="370" maxWidth="370"
+                        styleClass="scroll-formulario">
+                <VBox spacing="10" styleClass="vista">
+                    <padding>
+                        <Insets right="10"/>
+                    </padding>
+
+                    <Label text="Datos generales" styleClass="seccion-titulo"/>
+                    <GridPane hgap="10" vgap="8">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="118"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="Tipo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cbTipo" promptText="Seleccione" maxWidth="Infinity"
+                                  GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Código de serie" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCodigo" promptText="WLS104 / JR042" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Marca" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtMarca" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        <Label text="Modelo" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtModelo" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                        <Label text="Año lanzamiento" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtAnio" promptText="2000 en adelante" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                        <Label text="Peso sin encordar" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtPeso" promptText="Gramos (máx. 400)" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                    <Separator/>
+                    <Label text="Datos del jugador" styleClass="seccion-titulo"/>
+                    <GridPane hgap="10" vgap="8">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="118"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+                        <Label text="RUT" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtRut" promptText="12.345.678-5" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                        <Label text="Nombre completo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtNombreJugador" promptText="Nombre y apellido" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        <Label text="Teléfono" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtTelefono" promptText="9 dígitos" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    </GridPane>
+
+
+                    <VBox fx:id="boxCompetencia" spacing="8">
+                        <Separator/>
+                        <Label text="Datos de la raqueta de competencia" styleClass="seccion-titulo"/>
+                        <GridPane hgap="10" vgap="8">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="118"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+                            <Label text="Tamaño del aro" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtTamanoAro" promptText="85 a 115 sq in" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                            <Label text="Patrón encordado" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cbPatron" promptText="Seleccione" maxWidth="Infinity"
+                                      GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        </GridPane>
+                    </VBox>
+
+                    <VBox fx:id="boxJunior" spacing="8">
+                        <Separator/>
+                        <Label text="Datos de la raqueta junior" styleClass="seccion-titulo"/>
+                        <GridPane hgap="10" vgap="8">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="118"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+                            <Label text="Longitud" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtLongitud" promptText="19 a 26 in" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                            <Label text="Material del marco" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cbMaterial" promptText="Seleccione" maxWidth="Infinity"
+                                      GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        </GridPane>
+                    </VBox>
+
+                    <VBox fx:id="boxBolso" spacing="8">
+                        <Separator/>
+                        <Label text="Datos del bolso técnico" styleClass="seccion-titulo"/>
+                        <GridPane hgap="10" vgap="8">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="118"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+                            <Label text="Capacidad" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtCapacidad" promptText="3 a 15 raquetas" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                            <Label text="Comp. térmicos" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cbCompartimentos" promptText="0 a 3" maxWidth="Infinity"
+                                      GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        </GridPane>
+                    </VBox>
+
+                    <Separator/>
+                    <HBox spacing="8">
+                        <Button fx:id="btnRegistrar" text="Registrar" defaultButton="true"
+                                prefWidth="130" onAction="#onRegistrar"/>
+                        <Button fx:id="btnCancelar" text="Cancelar edición" styleClass="button-secundario"
+                                onAction="#onCancelar"/>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+
+            <!-- Tabla -->
+            <VBox spacing="8" HBox.hgrow="ALWAYS">
+                <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="40"/>
+                        <TableColumn fx:id="colCodigo" text="Código" prefWidth="75"/>
+                        <TableColumn fx:id="colTipo" text="Tipo" prefWidth="140"/>
+                        <TableColumn fx:id="colMarcaModelo" text="Marca y modelo" prefWidth="150"/>
+                        <TableColumn fx:id="colAnio" text="Año" prefWidth="50"/>
+                        <TableColumn fx:id="colPeso" text="Peso" prefWidth="65"/>
+                        <TableColumn fx:id="colDetalle" text="Datos del tipo" prefWidth="190"/>
+                        <TableColumn fx:id="colJugador" text="Jugador" prefWidth="150"/>
+                        <TableColumn fx:id="colEstado" text="Estado" prefWidth="115"/>
+                        <TableColumn fx:id="colCosto" text="Costo servicio" prefWidth="95"/>
+                    </columns>
+                </TableView>
+                <HBox spacing="8">
+                    <Button text="Editar" styleClass="button-secundario" onAction="#onEditar"/>
+                    <Button text="Eliminar" styleClass="button-peligro" onAction="#onEliminar"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="Avanzar estado" styleClass="button-accion" onAction="#onAvanzarEstado"/>
+                </HBox>
+            </VBox>
+        </HBox>
+
+        <!-- Área de mensajes -->
+        <Label fx:id="lblMensaje" styleClass="mensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
+    </VBox>
+</VBox>

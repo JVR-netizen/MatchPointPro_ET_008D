@@ -1,0 +1,61 @@
+MATCHPOINT PRO - TALLER DE ENCORDADO Y EQUIPAMIENTO DE TENIS
+============================================================
+DSY1102 Desarrollo Orientado a Objetos · Evaluación Final Transversal · Sección 008D · Grupo G09
+
+EJECUCIÓN
+---------
+1. Ejecutar scripts/matchpointpro_mysql.sql en MySQL 8 (crea la base matchpointpro).
+2. Revisar usuario y clave en conexion/Conexion.java.
+3. Ejecutar cl.matchpointpro.Launcher (o: mvn javafx:run).
+
+
+ESTRUCTURA
+----------
+cl.matchpointpro
+  Launcher, App                   Inicio de la aplicación; App aplica view/style.css.
+  model/
+    Gestionable (interfaz)        calcularCostoServicio(), validarCodigoSerie(), avanzarEstado().
+    Equipamiento (abstracta)      Datos comunes + validaciones + estado. Implementa Gestionable.
+    RaquetaCompetencia            Aro 85-115 sq in, patrón 16x19 / 18x20 / 16x18.
+    RaquetaJunior                 Longitud 19-26 in, marco Aluminio / Grafito / Compuesto.
+    BolsoTecnico                  Capacidad 3-15 raquetas, 0-3 compartimentos térmicos.
+    Jugador                       RUT válido (módulo 11), nombre completo, teléfono de 9 dígitos.
+    Estado (enum)                 Recibido -> En taller -> Listo para retiro -> Entregado.
+  dao/
+    EquipamientoDAO, JugadorDAO   CRUD con JDBC + consultas que usan las reglas R2 y R3.
+    PersistenciaException         Error de almacenamiento; su mensaje se muestra en la ventana.
+  conexion/Conexion               Único lugar con URL, usuario y clave.
+  controller/MainController       Formulario, tabla, Avanzar estado, mensajes y reglas R1-R3.
+resources/cl/matchpointpro/view
+  main-view.fxml                  Ventana única: formulario a la izquierda, tabla a la derecha.
+  style.css                       Tema de tenis (I1).
+
+El formulario incluye una sección "Datos del jugador". Al registrar un artículo, si el RUT
+ya existe se reutiliza ese jugador (al salir del campo RUT se completan nombre y teléfono);
+si no existe, se crea. Así un jugador puede tener varios artículos.
+
+
+COSTO ESTIMADO DEL SERVICIO (CLP)
+---------------------------------
+Competencia  $18.000  +$5.000 si el patrón es 18x20  -$3.000 si el aro supera 105 sq in
+             (las dos condiciones se aplican por separado: 18x20 con aro de 110 = $20.000).
+Junior       $12.000  +$4.000 si el marco es de grafito.
+Bolso        $15.000  +$3.500 por cada compartimento térmico.
+
+
+CÓDIGO DE SERIE
+---------------
+Competencia y bolso: tres letras y tres dígitos (WLS104, BBL025).
+Junior: dos letras y tres dígitos (JR042). Se guarda en mayúsculas y es único en toda la tabla.
+
+
+REGLAS DE NEGOCIO
+-----------------
+R1  El estado solo avanza al siguiente (botón "Avanzar estado"; el formulario no lo edita).
+    Un artículo Entregado no se puede editar ni eliminar: lo impide la ventana y, además,
+    el WHERE de las sentencias UPDATE/DELETE del DAO.
+R2  Máximo 3 artículos activos (sin entregar) por jugador. Se valida al registrar un artículo
+    y al cambiarlo de jugador.
+R3  Capacidad del taller, contando solo los artículos sin entregar:
+    máximo 10 raquetas de competencia, 6 junior y 3 bolsos.
+I1  Tema acorde al contexto: verde cancha, amarillo pelota y arcilla (style.css).
